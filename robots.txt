@@ -1,0 +1,13 @@
+# robots.txt - ゲストハウスマル正
+User-agent: *
+Allow: /
+
+# 管理画面をクロール禁止
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /api/
+Disallow: /db_sql/
+Disallow: /cron/
+
+# サイトマップの場所
+Sitemap: /sitemap.php

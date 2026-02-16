@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>予約管理 - ゲストハウスマル正</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1E3A6C", // Navy blue from the screenshot button/header
+                        "background-light": "#F5F5F3", // Slightly warm gray/off-white from screenshot
+                        "background-dark": "#121212", // Dark mode background
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-light": "#333333",
+                        "text-dark": "#E0E0E0",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#333333",
+                    },
+                    fontFamily: {
+                        display: ["'Noto Sans JP'", "sans-serif"],
+                        body: ["'Noto Sans JP'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 8px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }.hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body min-h-screen flex flex-col pb-24">
+<header class="bg-surface-light dark:bg-surface-dark shadow-sm sticky top-0 z-50">
+<div class="px-4 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-icons text-primary text-2xl">house</span>
+<h1 class="text-primary font-bold text-lg tracking-wide">ゲストハウスマル正</h1>
+</div>
+<div class="flex items-center gap-4 text-sm font-medium text-gray-500 dark:text-gray-400">
+<span class="text-primary font-bold cursor-pointer">JP</span>
+<span class="text-gray-300 dark:text-gray-600">/</span>
+<span class="hover:text-primary cursor-pointer transition-colors">EN</span>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 py-6 w-full max-w-md mx-auto">
+<div class="relative mb-6">
+<input class="w-full pl-10 pr-4 py-3 bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-border-dark rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm placeholder-gray-400 dark:placeholder-gray-500" placeholder="ゲスト名または予約IDで検索" type="text"/>
+<span class="material-icons absolute left-3 top-3 text-gray-400">search</span>
+</div>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar mb-6 pb-1">
+<button class="flex-shrink-0 px-4 py-1.5 bg-primary text-white text-sm font-medium rounded-full shadow-sm">
+                今後の予約
+            </button>
+<button class="flex-shrink-0 px-4 py-1.5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                チェックイン済
+            </button>
+<button class="flex-shrink-0 px-4 py-1.5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                キャンセル
+            </button>
+<button class="flex-shrink-0 px-4 py-1.5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                過去の履歴
+            </button>
+</div>
+<div class="space-y-4">
+<div class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 mt-2">今日 - 10月24日</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent dark:border-border-dark">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-lg text-gray-800 dark:text-white">田中 健太</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Kenta Tanaka</p>
+</div>
+<span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs px-2 py-1 rounded font-medium">到着待ち</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">calendar_today</span>
+<span>10/24 - 10/26</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">person</span>
+<span>2名</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">bed</span>
+<span>201号室</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-opacity-90 text-white font-bold py-2.5 rounded-lg text-sm transition shadow-sm">
+                        チェックイン
+                    </button>
+<button class="px-3 border border-gray-200 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-icons text-lg">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent dark:border-border-dark">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-lg text-gray-800 dark:text-white">Sarah Jenkins</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">サラ ジェンキンス</p>
+</div>
+<span class="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-xs px-2 py-1 rounded font-medium">予約確定</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">calendar_today</span>
+<span>10/24 - 10/25</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">person</span>
+<span>1名</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">bed</span>
+<span>ドミトリー A</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-opacity-90 text-white font-bold py-2.5 rounded-lg text-sm transition shadow-sm">
+                        詳細を確認
+                    </button>
+<button class="px-3 border border-gray-200 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800">
+<span class="material-icons text-lg">chat</span>
+</button>
+</div>
+</div>
+<div class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2 mt-6">明日 - 10月25日</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent dark:border-border-dark opacity-90">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-lg text-gray-800 dark:text-white">佐藤 美咲</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Misaki Sato</p>
+</div>
+<span class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs px-2 py-1 rounded font-medium">未払い</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">calendar_today</span>
+<span>10/25 - 10/28</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">person</span>
+<span>3名</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">bed</span>
+<span>和室 大</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-white dark:bg-surface-dark border border-primary text-primary font-bold py-2.5 rounded-lg text-sm transition hover:bg-gray-50 dark:hover:bg-gray-800">
+                        予約確認
+                    </button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent dark:border-border-dark opacity-90">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-lg text-gray-800 dark:text-white">Kim Min-jun</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">キム ミンジュン</p>
+</div>
+<span class="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-xs px-2 py-1 rounded font-medium">予約確定</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">calendar_today</span>
+<span>10/25 - 10/27</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">person</span>
+<span>1名</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-icons text-gray-400 text-base">bed</span>
+<span>202号室</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 bg-white dark:bg-surface-dark border border-primary text-primary font-bold py-2.5 rounded-lg text-sm transition hover:bg-gray-50 dark:hover:bg-gray-800">
+                        予約確認
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 w-full bg-surface-light dark:bg-surface-dark border-t border-gray-200 dark:border-border-dark pb-safe">
+<div class="flex justify-around items-center h-16 max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors group" href="#">
+<span class="material-icons text-2xl mb-1 group-hover:scale-110 transition-transform">home</span>
+<span class="text-[10px] font-medium">ホーム</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors group" href="#">
+<span class="material-icons text-2xl mb-1 group-hover:scale-110 transition-transform">bed</span>
+<span class="text-[10px] font-medium">お部屋</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary dark:text-primary transition-colors relative" href="#">
+<span class="material-icons text-2xl mb-1">calendar_month</span>
+<span class="text-[10px] font-medium">予約管理</span>
+<span class="absolute top-1 right-8 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark"></span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors group" href="#">
+<span class="material-icons text-2xl mb-1 group-hover:scale-110 transition-transform">account_circle</span>
+<span class="text-[10px] font-medium">プロフィール</span>
+</a>
+</div>
+</nav>
+<div class="h-6 w-full bg-surface-light dark:bg-surface-dark fixed bottom-0 z-[-1]"></div>
+
+</body></html>
