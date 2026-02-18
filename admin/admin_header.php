@@ -132,6 +132,7 @@
                 // Sub-menus or additional items (expanding original list)
                 $advanced_menu = [
                     'System' => [
+                        'room_types.php' => ['label' => '部屋タイプ', 'icon' => 'category'],
                         'calendar.php' => ['label' => 'カレンダー', 'icon' => 'event'],
                         'inquiries.php' => ['label' => 'お問い合わせ', 'icon' => 'contact_support'],
                         'email_templates.php' => ['label' => 'メールテンプレート', 'icon' => 'mail'],

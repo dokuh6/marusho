@@ -97,6 +97,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
         $dbh->commit();
 
+        // 予約確認メールをゲストに送信
+        try {
+            send_booking_confirmation_email($booking_id, $dbh);
+        } catch (Exception $mail_e) {
+            // メール送信エラーは予約処理に影響させない
+            error_log("Booking confirmation email failed: " . $mail_e->getMessage());
+        }
+
+        // 管理者に通知メール送信
+        try {
+            $admin_subject = t('email_admin_subject_new') ?? '新規予約通知';
+            $admin_body = "新規予約が入りました。\n\n"
+                . "予約番号: {$booking_number}\n"
+                . "ゲスト名: {$booking['guest_name']}\n"
+                . "チェックイン: {$booking['check_in']}\n"
+                . "チェックアウト: {$booking['check_out']}\n"
+                . "合計金額: ¥" . number_format($booking['total_price']);
+            send_admin_notification($dbh, $admin_subject, $admin_body);
+        } catch (Exception $admin_e) {
+            // 管理者通知エラーは予約処理に影響させない
+            error_log("Admin notification email failed: " . $admin_e->getMessage());
+        }
+
         // LINE通知（Messaging API）
         try {
             $stmt_line = $dbh->prepare("SELECT setting_value FROM site_settings WHERE setting_key = 'notify_line'");

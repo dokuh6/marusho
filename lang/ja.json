@@ -584,5 +584,10 @@
     "access_by_car_desc": "東海北陸自動車道「美並IC」より約15分。無料駐車場完備。",
     "access_by_train": "電車でお越しの場合",
     "access_by_train_desc": "長良川鉄道「梅山駅」より徒歩約15分。",
-    "access_address_label": "住所"
+    "access_address_label": "住所",
+    "register_have_account": "すでにアカウントをお持ちですか？",
+    "login_forgot_password": "パスワードをお忘れですか？",
+    "btn_register_now": "アカウント作成",
+    "check_booking_login_link": "ログインしてすべての予約を確認",
+    "btn_modify_booking": "予約を変更する"
 }

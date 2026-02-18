@@ -89,18 +89,24 @@ require_once 'admin_header.php';
 
             datesSet: function (info) {
                 if (info.view.type === 'resourceTimelineMonth') {
-                    var now = new Date();
-                    now.setHours(0, 0, 0, 0);
-                    if (now >= info.start && now < info.end) {
-                        var year = now.getFullYear();
-                        var month = (now.getMonth() + 1).toString().padStart(2, '0');
-                        var day = now.getDate().toString().padStart(2, '0');
-                        var dateStr = year + '-' + month + '-' + day;
-                        var slot = document.querySelector('.fc-timeline-slot[data-date="' + dateStr + '"]');
-                        if (slot) {
-                            slot.scrollIntoView({ inline: 'start', block: 'nearest' });
+                    // DOMレンダリング完了後にスクロールを実行
+                    setTimeout(function () {
+                        var now = new Date();
+                        now.setHours(0, 0, 0, 0);
+                        if (now >= info.start && now < info.end) {
+                            var year = now.getFullYear();
+                            var month = (now.getMonth() + 1).toString().padStart(2, '0');
+                            var day = now.getDate().toString().padStart(2, '0');
+                            var dateStr = year + '-' + month + '-' + day;
+                            // 複数のセレクタを試みる
+                            var slot = document.querySelector('.fc-timeline-slot[data-date="' + dateStr + '"]')
+                                || document.querySelector('th[data-date="' + dateStr + '"]')
+                                || document.querySelector('[data-date="' + dateStr + '"]');
+                            if (slot) {
+                                slot.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+                            }
                         }
-                    }
+                    }, 300);
                 }
             }
         });
@@ -157,6 +163,42 @@ require_once 'admin_header.php';
 
     .fc-event {
         cursor: pointer;
+    }
+
+    /* FullCalendar ナビゲーションアイコン修正（Material Icons使用） */
+    .fc .fc-icon {
+        font-family: 'Material Icons' !important;
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        /* Material Iconsの標準サイズ */
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* 前月・次月アイコンのコードポイント置換 */
+    .fc-icon-chevron-left::before {
+        content: "\e5cb" !important;
+        /* chevron_left */
+    }
+
+    .fc-icon-chevron-right::before {
+        content: "\e5cc" !important;
+        /* chevron_right */
+    }
+
+    /* ボタン内のアイコン位置調整 */
+    .fc .fc-button .fc-icon {
+        vertical-align: middle;
+        font-size: 1.25em;
+        /* ボタンサイズに合わせて少し調整 */
     }
 </style>
 
