@@ -583,5 +583,10 @@
     "access_by_car_desc": "Approx. 15 min from Minami IC on the Tokai-Hokuriku Expressway. Free parking available.",
     "access_by_train": "By Train",
     "access_by_train_desc": "Approx. 15 min walk from Umeyama Station on the Nagaragawa Railway.",
-    "access_address_label": "Address"
+    "access_address_label": "Address",
+    "register_have_account": "Already have an account?",
+    "login_forgot_password": "Forgot Password?",
+    "btn_register_now": "Create Account",
+    "check_booking_login_link": "Sign in to view all bookings",
+    "btn_modify_booking": "Modify Booking"
 }

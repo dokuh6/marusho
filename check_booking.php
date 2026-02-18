@@ -54,7 +54,7 @@ $csrf_token = generate_csrf_token();
             <a href="login.php"
                 class="text-sm text-gray-500 hover:text-brand-dark transition-colors flex items-center justify-center gap-1">
                 <span class="material-icons text-sm">login</span>
-                Sign in to view all bookings
+                <?php echo h(t('check_booking_login_link') ?? 'Sign in to view all bookings'); ?>
             </a>
         </div>
     </div>

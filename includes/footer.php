@@ -86,11 +86,6 @@
 <nav
     class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-brand-dark border-t border-gray-200 dark:border-gray-800 z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] pb-safe">
     <div class="grid grid-cols-5 h-16">
-        <a href="<?php echo $root_path; ?>index.php"
-            class="flex flex-col items-center justify-center text-[10px] text-gray-500 dark:text-gray-400 hover:text-brand-red <?php echo basename($_SERVER['PHP_SELF']) == 'index.php' ? 'text-brand-red' : ''; ?>">
-            <span class="material-icons mb-1 text-2xl">home</span>
-            <span class="font-serif"><?php echo h(t('nav_home')); ?></span>
-        </a>
         <a href="<?php echo $root_path; ?>rooms.php"
             class="flex flex-col items-center justify-center text-[10px] text-gray-500 dark:text-gray-400 hover:text-brand-red <?php echo basename($_SERVER['PHP_SELF']) == 'rooms.php' ? 'text-brand-red' : ''; ?>">
             <span class="material-icons mb-1 text-2xl">hotel</span>
@@ -100,6 +95,11 @@
             class="flex flex-col items-center justify-center text-[10px] text-gray-500 dark:text-gray-400 hover:text-brand-red <?php echo basename($_SERVER['PHP_SELF']) == 'check_booking.php' ? 'text-brand-red' : ''; ?>">
             <span class="material-icons mb-1 text-2xl">event_note</span>
             <span class="font-serif"><?php echo h(t('nav_check_booking')); ?></span>
+        </a>
+        <a href="<?php echo $root_path; ?>gallery.php"
+            class="flex flex-col items-center justify-center text-[10px] text-gray-500 dark:text-gray-400 hover:text-brand-red <?php echo basename($_SERVER['PHP_SELF']) == 'gallery.php' ? 'text-brand-red' : ''; ?>">
+            <span class="material-icons mb-1 text-2xl">photo_library</span>
+            <span class="font-serif"><?php echo h(t('gallery_title') ?? 'ギャラリー'); ?></span>
         </a>
         <a href="<?php echo $root_path; ?>contact.php"
             class="flex flex-col items-center justify-center text-[10px] text-gray-500 dark:text-gray-400 hover:text-brand-red <?php echo basename($_SERVER['PHP_SELF']) == 'contact.php' ? 'text-brand-red' : ''; ?>">

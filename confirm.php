@@ -354,6 +354,18 @@ $nights = $datetime1->diff($datetime2)->days;
                                 <?php echo h(t('btn_print') ?? 'Print'); ?>
                             </button>
                             <?php
+                            // 予約変更ページへのリンク生成
+                            $modify_url = 'book.php?id=' . $booking['room_id']
+                                . '&check_in=' . urlencode($booking['check_in_date'])
+                                . '&check_out=' . urlencode($booking['check_out_date'])
+                                . '&num_guests=' . $booking['num_guests'];
+                            ?>
+                            <a href="<?php echo h($modify_url); ?>"
+                                class="btn-outline flex items-center gap-2 px-6 text-brand-gold border-brand-gold/30 hover:bg-brand-gold/5">
+                                <span class="material-icons">edit</span>
+                                <?php echo h(t('btn_modify_booking') ?? '予約を変更する'); ?>
+                            </a>
+                            <?php
                             // キャンセル確認ページへのリンク生成
                             $cancel_url = "cancel_booking.php?booking_id=" . $booking['id'];
                             if ($token)
