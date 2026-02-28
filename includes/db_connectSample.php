@@ -2,14 +2,14 @@
 
 // 注意: このファイルを `db_connect.php` にリネームして、ご自身のデータベース環境に合わせて修正してください。
 
-// データベース接続情報
-define('DB_HOST', '127.0.0.1');     // データベースのホスト名
-define('DB_USER', 'your_db_user');  // データベースのユーザー名
-define('DB_PASS', 'your_db_pass');  // データベースのパスワード
-define('DB_NAME', 'guesthouse_marusho'); // データベース名
+// データベース接続情報 (.envからの読み込みを優先)
+define('DB_HOST', $_ENV['DB_HOST'] ?? '127.0.0.1');
+define('DB_USER', $_ENV['DB_USER'] ?? 'your_db_user');
+define('DB_PASS', $_ENV['DB_PASS'] ?? 'your_db_pass');
+define('DB_NAME', $_ENV['DB_NAME'] ?? 'guesthouse_marusho');
 
 // ポート番号（MAMP: 8889, XAMPP/本番: 3306）
-$db_port = 3306;
+$db_port = $_ENV['DB_PORT'] ?? 3306;
 
 try {
     // データベースに接続

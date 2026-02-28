@@ -1,6 +1,18 @@
 <?php
 // 集中初期化ファイル - セッション、DB、設定の読み込み
 
+// .envファイルの読み込み
+$env_file = dirname(__DIR__) . '/.env';
+if (file_exists($env_file)) {
+    $env_vars = parse_ini_file($env_file);
+    if ($env_vars !== false) {
+        foreach ($env_vars as $key => $value) {
+            $_ENV[$key] = $value;
+            putenv("$key=$value");
+        }
+    }
+}
+
 // セッションセキュリティ設定
 if (session_status() === PHP_SESSION_NONE) {
     // セッションCookieの安全な設定
