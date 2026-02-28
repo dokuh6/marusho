@@ -24,10 +24,14 @@
 function sendLineNotify($dbh, $message, $imageUrl = null)
 {
     try {
-        // site_settingsからトークンを取得
-        $stmt = $dbh->prepare("SELECT setting_value FROM site_settings WHERE setting_key = 'line_notify_token'");
-        $stmt->execute();
-        $token = $stmt->fetchColumn();
+        // まず環境変数から取得し、なければsite_settingsから取得
+        $token = $_ENV['LINE_NOTIFY_TOKEN'] ?? '';
+
+        if (empty($token)) {
+            $stmt = $dbh->prepare("SELECT setting_value FROM site_settings WHERE setting_key = 'line_notify_token'");
+            $stmt->execute();
+            $token = $stmt->fetchColumn();
+        }
 
         if (empty($token)) {
             return [

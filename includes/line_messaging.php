@@ -28,16 +28,24 @@ define('LINE_MESSAGING_API_URL', 'https://api.line.me/v2/bot/message');
 function sendLineMessage($dbh, $message, $userId = null)
 {
     try {
-        // site_settingsからトークンを取得
-        $stmt = $dbh->prepare("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('line_channel_token', 'line_user_id')");
-        $stmt->execute();
-        $settings = [];
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $settings[$row['setting_key']] = $row['setting_value'];
-        }
+        // まず環境変数から取得し、なければsite_settingsから取得
+        $token = $_ENV['LINE_CHANNEL_TOKEN'] ?? '';
+        $targetUserId = $userId ?? ($_ENV['LINE_USER_ID'] ?? '');
 
-        $token = $settings['line_channel_token'] ?? '';
-        $targetUserId = $userId ?? ($settings['line_user_id'] ?? '');
+        if (empty($token) || empty($targetUserId)) {
+            $stmt = $dbh->prepare("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('line_channel_token', 'line_user_id')");
+            $stmt->execute();
+            $settings = [];
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $settings[$row['setting_key']] = $row['setting_value'];
+            }
+            if (empty($token)) {
+                $token = $settings['line_channel_token'] ?? '';
+            }
+            if (empty($targetUserId)) {
+                $targetUserId = $userId ?? ($settings['line_user_id'] ?? '');
+            }
+        }
 
         if (empty($token)) {
             return [
@@ -139,9 +147,13 @@ function sendLineMessage($dbh, $message, $userId = null)
 function sendLineMulticast($dbh, $message, $userIds)
 {
     try {
-        $stmt = $dbh->prepare("SELECT setting_value FROM site_settings WHERE setting_key = 'line_channel_token'");
-        $stmt->execute();
-        $token = $stmt->fetchColumn();
+        $token = $_ENV['LINE_CHANNEL_TOKEN'] ?? '';
+
+        if (empty($token)) {
+            $stmt = $dbh->prepare("SELECT setting_value FROM site_settings WHERE setting_key = 'line_channel_token'");
+            $stmt->execute();
+            $token = $stmt->fetchColumn();
+        }
 
         if (empty($token)) {
             return [

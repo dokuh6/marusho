@@ -16,7 +16,15 @@
  */
 function getOrCreateVapidKeys($dbh)
 {
-    // site_settingsからキーを取得
+    // まず環境変数から取得を試みる
+    if (!empty($_ENV['VAPID_PUBLIC_KEY']) && !empty($_ENV['VAPID_PRIVATE_KEY'])) {
+        return [
+            'publicKey' => $_ENV['VAPID_PUBLIC_KEY'],
+            'privateKey' => $_ENV['VAPID_PRIVATE_KEY']
+        ];
+    }
+
+    // 環境変数になければ、site_settingsからキーを取得
     $stmt = $dbh->query("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('vapid_public_key', 'vapid_private_key')");
     $settings = [];
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
